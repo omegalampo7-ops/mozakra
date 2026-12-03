@@ -1,0 +1,30 @@
+12-03 22:20:41.686   527   580 I AppsFilter: interaction: PackageSetting{ddf89bf com.mozakra.app/10192} -> PackageSetting{b868bee com.google.android.contacts/10155} BLOCKED
+12-03 22:20:41.976  6146  6146 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-03 22:20:41.981  6146  6146 I AndroidRuntime: Using default boot image
+12-03 22:20:41.981  6146  6146 I AndroidRuntime: Leaving lock profiling enabled
+12-03 22:20:42.097  6146  6146 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-03 22:20:43.157  6146  6146 D AndroidRuntime: Shutting down VM
+12-03 22:20:44.775   527   580 I AppsFilter: interaction: PackageSetting{ddf89bf com.mozakra.app/10192} -> PackageSetting{68e56b0 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-03 22:20:52.362  6232  6232 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-03 22:20:52.369  6232  6232 I AndroidRuntime: Using default boot image
+12-03 22:20:52.371  6232  6232 I AndroidRuntime: Leaving lock profiling enabled
+12-03 22:20:52.468  6232  6232 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-03 22:20:53.555  6232  6232 D AndroidRuntime: Shutting down VM
+12-03 22:20:54.202   527   580 I AppsFilter: interaction: PackageSetting{ddf89bf com.mozakra.app/10192} -> PackageSetting{7088859 com.google.android.contacts/10155} BLOCKED
+12-03 22:20:54.537  6259  6259 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-03 22:20:54.540  6259  6259 I AndroidRuntime: Using default boot image
+12-03 22:20:54.541  6259  6259 I AndroidRuntime: Leaving lock profiling enabled
+12-03 22:20:54.632  6259  6259 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-03 22:20:55.697  6259  6259 D AndroidRuntime: Shutting down VM
+12-03 22:21:01.236  6559  6559 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-03 22:21:01.243  6559  6559 I AndroidRuntime: Using default boot image
+12-03 22:21:01.243  6559  6559 I AndroidRuntime: Leaving lock profiling enabled
+12-03 22:21:01.299   527   580 I AppsFilter: interaction: PackageSetting{ddf89bf com.mozakra.app/10192} -> PackageSetting{1f35525 com.google.android.contacts/10155} BLOCKED
+12-03 22:21:01.418  6559  6559 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-03 22:21:02.534  6559  6559 D AndroidRuntime: Shutting down VM
+12-03 22:21:07.490  6589  6589 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-03 22:21:07.493  6589  6589 I AndroidRuntime: Using default boot image
+12-03 22:21:07.493  6589  6589 I AndroidRuntime: Leaving lock profiling enabled
+12-03 22:21:07.574  6589  6589 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-03 22:21:08.647  6589  6589 D AndroidRuntime: Shutting down VM
+12-03 22:21:11.345   527   580 I AppsFilter: interaction: PackageSetting{ddf89bf com.mozakra.app/10192} -> PackageSetting{bba962a com.google.android.contacts/10155} BLOCKED

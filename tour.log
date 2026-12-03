@@ -1,0 +1,25 @@
+SHOT 01-home-ar
+TAP الجداول -> 539 2274
+SHOT 02-plans
+TAP علمي علوم -> 260 562
+SHOT 03-template-science
+TAP استخدم النموذج ده -> 263 1067
+SHOT 04-home-with-plan
+TAP مهام النهاردة -> 266 518
+TAP 1 ساعة -> 316 634
+SHOT 05-task-checked
+TAP الإعدادات -> 907 2274
+SHOT 06-settings
+TAP English -> 431 355
+prefs after English tap:
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="lang">en</string>
+    <string name="plan">[{&quot;ar&quot;:&quot;فيزياء&quot;,&quot;en&quot;:&quot;Physics&quot;,&quot;hours&quot;:5},{&quot;ar&quot;:&quot;كيمياء&quot;,&quot;en&quot;:&quot;Chemistry&quot;,&quot;hours&quot;:4},{&quot;ar&quot;:&quot;أحياء&quot;,&quot;en&quot;:&quot;Biology&quot;,&quot;hours&quot;:4},{&quot;ar&quot;:&quot;رياضيات&quot;,&quot;en&quot;:&quot;Math&quot;,&quot;hours&quot;:3},{&quot;ar&quot;:&quot;لغة عربية&quot;,&quot;en&quot;:&quot;Arabic&quot;,&quot;hours&quot;:2},{&quot;ar&quot;:&quot;لغة إنجليزية&quot;,&quot;en&quot;:&quot;English&quot;,&quot;hours&quot;:2}]</string>
+    <string name="done">{&quot;2026-12-03&quot;:[&quot;كيمياء&quot;]}</string>
+</map>
+english switch ok
+TAP Home -> 172 2274
+SHOT 07-home-english
+TAP Settings -> 906 2274
+TAP العربية -> 180 355
