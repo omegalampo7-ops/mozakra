@@ -1,0 +1,1 @@
+<resources><style name="Theme.Mozakra" parent="android:Theme.Material.Light.NoActionBar"><item name="android:statusBarColor">#14532D</item><item name="android:windowBackground">#F2F6F0</item></style></resources>
