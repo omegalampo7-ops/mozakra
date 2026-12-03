@@ -12,6 +12,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.MutableState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -53,17 +54,31 @@ val TEMPLATES = listOf(
 
 object Store {
   private var p: android.content.SharedPreferences? = null
-  fun init(c: Context) { if (p == null) p = c.getSharedPreferences("mozakra", Context.MODE_PRIVATE) }
+  // Everything the UI reads is real Compose state, backed by SharedPreferences.
+  // (Plain prefs reads do not recompose the UI; state does.)
+  val langState = mutableStateOf("ar")
+  val examState = mutableStateOf("")
+  val planState = mutableStateOf("[]")
+  val doneState = mutableStateOf("{}")
+  fun init(c: Context) {
+    if (p == null) {
+      p = c.getSharedPreferences("mozakra", Context.MODE_PRIVATE)
+      langState.value = p!!.getString("lang", "ar")!!
+      examState.value = p!!.getString("exam", "")!!
+      planState.value = p!!.getString("plan", "[]")!!
+      doneState.value = p!!.getString("done", "{}")!!
+    }
+  }
   var lang: String
-    get() = p!!.getString("lang", "ar")!!
-    set(v) = p!!.edit().putString("lang", v).apply()
+    get() = langState.value
+    set(v) { p?.edit()?.putString("lang", v)?.apply(); langState.value = v }
   var examDate: String
-    get() = p!!.getString("exam", "")!!
-    set(v) = p!!.edit().putString("exam", v).apply()
-  fun plan(): JSONArray = try { JSONArray(p!!.getString("plan", "[]")) } catch (e: Exception) { JSONArray() }
-  fun setPlan(a: JSONArray) = p!!.edit().putString("plan", a.toString()).apply()
-  fun done(): JSONObject = try { JSONObject(p!!.getString("done", "{}")) } catch (e: Exception) { JSONObject() }
-  fun setDone(o: JSONObject) = p!!.edit().putString("done", o.toString()).apply()
+    get() = examState.value
+    set(v) { p?.edit()?.putString("exam", v)?.apply(); examState.value = v }
+  fun plan(): JSONArray = try { JSONArray(planState.value) } catch (e: Exception) { JSONArray() }
+  fun setPlan(a: JSONArray) { p?.edit()?.putString("plan", a.toString())?.apply(); planState.value = a.toString() }
+  fun done(): JSONObject = try { JSONObject(doneState.value) } catch (e: Exception) { JSONObject() }
+  fun setDone(o: JSONObject) { p?.edit()?.putString("done", o.toString())?.apply(); doneState.value = o.toString() }
 }
 
 fun currentPlan(): List<Subj> {
