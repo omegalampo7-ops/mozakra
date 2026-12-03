@@ -57,10 +57,13 @@ if grep -q "مراجعة خفيفة أو راحة" /tmp/ui.xml; then
 else
   tapText "1 ساعة" 3; shot 05-task-checked
 fi
+$ADB shell wm size; $ADB shell wm density
 tapText "الإعدادات" 5; shot 06-settings
+dump; cp /tmp/ui.xml $OUT/dump-settings.xml
 tapText "English" 8
-dump
-if grep -qi ">Home<" /tmp/ui.xml; then echo "english switch ok" >> $OUT/tour.log; else echo "ENGLISH SWITCH FAILED" >> $OUT/tour.log; fi
+echo "prefs after English tap:" >> $OUT/tour.log; $ADB shell run-as $PKG cat /data/data/$PKG/shared_prefs/mozakra.xml >> $OUT/tour.log 2>&1
+dump; cp /tmp/ui.xml $OUT/dump-after-english.xml
+if grep -q 'text="Home"' /tmp/ui.xml; then echo "english switch ok" >> $OUT/tour.log; else echo "ENGLISH SWITCH FAILED" >> $OUT/tour.log; fi
 tapText "Home" 4; shot 07-home-english
 tapText "Settings" 4; tapText "العربية" 4
 $ADB logcat -d | grep -iE "AndroidRuntime|mozakra" | tail -30 > $OUT/log.txt
