@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -216,7 +217,7 @@ fun HomeTab(isAr: Boolean, reload: Int, onReload: () -> Unit, onGoPlans: () -> U
         } else {
           for (task in todayTasks) {
             val checked = done.contains(task.ar)
-            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().clickable { setSubjectDone(today, task.ar, !checked); onReload() }.padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
               Checkbox(checked = checked, onCheckedChange = { setSubjectDone(today, task.ar, it); onReload() })
               Text((if (isAr) task.ar else task.en) + " - " + t("${task.hours} ساعة", "${task.hours} h"), fontSize = 15.sp,
                 color = if (checked) Color.Gray else Color.Unspecified)

@@ -55,10 +55,13 @@ dump
 if grep -q "مراجعة خفيفة أو راحة" /tmp/ui.xml; then
   echo "today is rest day, no checkbox to tap" >> $OUT/tour.log
 else
-  tapText "فيزياء" 3; shot 05-task-checked
+  tapText "1 ساعة" 3; shot 05-task-checked
 fi
 tapText "الإعدادات" 5; shot 06-settings
-tapText "English" 5; tapText "Home" 4; shot 07-home-english
+tapText "English" 8
+dump
+if grep -qi ">Home<" /tmp/ui.xml; then echo "english switch ok" >> $OUT/tour.log; else echo "ENGLISH SWITCH FAILED" >> $OUT/tour.log; fi
+tapText "Home" 4; shot 07-home-english
 tapText "Settings" 4; tapText "العربية" 4
 $ADB logcat -d | grep -iE "AndroidRuntime|mozakra" | tail -30 > $OUT/log.txt
 echo "=== TOUR LOG ===" >&3; cat $OUT/tour.log >&3 2>&1
