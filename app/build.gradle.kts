@@ -38,7 +38,9 @@ android {
     debug { signingConfig = signingConfigs.getByName("debugConfig") }
     release {
       signingConfigs.findByName("release")?.let { signingConfig = it }
-      ndk { abiFilters += listOf("arm64-v8a") }
+      // Two ABIs, not one: a 64-bit-only APK refuses to install on a 32-bit phone, and the failure
+      // reads as "the package appears to be invalid" rather than as a compatibility message.
+      ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
   }
   compileOptions {
